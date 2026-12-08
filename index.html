@@ -363,14 +363,44 @@
     </footer>
 
     <script>
-        const databaseGrade = [
-            { kategori: "Grade HP Android", merek: "Samsung", tipe: "Galaxy A12 / A125F", grade: "Grade A", keterangan: "Mesin utuh, kaleng penutup IC masih lengkap" },
-            { kategori: "Grade HP Android", merek: "Xiaomi", tipe: "Redmi Note 8", grade: "Grade A+", keterangan: "CPU, eMMC & IC power masih utuh" },
-            { kategori: "Grade HP Android", merek: "Oppo", tipe: "A3s / CPH1803", grade: "Grade B", keterangan: "Mesin potongan / sebagian komponen hilang" },
-            { kategori: "Grade IC Mesin", merek: "MediaTek", tipe: "MT6765V", grade: "IC Super", keterangan: "IC CPU kaki rapat kandungan tinggi" },
-            { kategori: "Grade IC Mesin", merek: "Qualcomm", tipe: "PM8953", grade: "IC Power", keterangan: "IC Power standar mesin Android" },
-            { kategori: "HP Jadul", merek: "Nokia", tipe: "3310 / Tipe Lama", grade: "Grade Tinggi", keterangan: "Kandungan emas pada papan PCB lebih tebal" }
-        ];
+                const rawData = {
+            "A++256": ["H9HQ21AFAMAD", "KM8F9001JM"],
+            "A++128": ["KM8V8001JM", "HQ16AFAMMDAR", "HP16AECMMDAR", "KM8V7001JM", "KMDV6001DM", "KM5V7001DM", "KM3V6001CM", "KM2V7001CM", "KM5L9001DM", "KMRV50014M", "KMWV50017M", "KMDV6001DB", "KMDV6001DA", "KM2V8001CM", "H9HQ15AECMADAR", "H9HQ15AECMBDAR", "KM5V8001DM", "KM2L9001CM", "KM8V7001JA", "KM8V9001JM", "KMWV6001JM", "KMBL9001JM", "KMAG9001PM", "JZ103", "JZ150", "JZ151", "JZ187", "JZ266", "JZ385"],
+            "A++64": ["KMRV10014M", "KMRV000BM", "KMRV50014M", "KMWC10017M", "KMWV50017M", "KMWC10016M", "KMDH6001DM", "KMGP6001BM", "KM3H6001CM", "HP52ACPMMDAR", "HP52ADAMADAR", "HP52AECMMDBR", "4DR128G", "TQ52ACLTMCUR", "KMRH60014A", "KMRH60014M", "KMRC10014M", "HP53AC", "HQ52AC", "H9HQ53ACPMMDAR", "H9HQ54ACPMMDAR", "KM5H7001DM", "KM5P9001DM", "KM5P8001DM", "KM5C7001DM", "KMDC6001DM", "H9HQ53AECMMDAR", "H9HQ54AECMMDAR", "KM3P6001CM", "KM2H7001CM", "KM2P9001CM", "JZ128", "JZ186", "JZ109", "JZ177", "JZ168", "JZ481"],
+            "A++3/32": ["H9TQ26ADFTBCUR", "KMR21000BM", "KMRX10014M", "KMRX1000BM", "KMRX60014M", "KMR4Z0001M", "KMR4Z0001A", "KMRD60014M", "KMGD6001BM", "KMGX6001BM", "H9TQ26ADFTACUR", "H9TQ26ACLTMCUR", "52AD", "4DR64G", "KMGX6001BA", "H9TQ27ADFTMCUR", "H9TQ26ADFTMCUR", "KMDD60018M", "H9HP27ADAMADAR", "KMDX10018M", "KMDX60018M", "TQ27AC", "H9HP27ACVUMDARKLM", "KMDX6001DM", "H9AG8GDM3MNB"],
+            "A++2/32": ["KMQD60013M", "H9TQ26ABJTMCUR", "H9HP27ABUMMD", "H9TQ26ABJTACUR", "H9TQ26ABLDMCUR", "KMQ4Z0013M", "KMQX10013M", "KMI4Z000MM", "KMQX60013A", "H9TQ26ABJTBCUR", "H9TQ26ABJTMCUR", "KMQD60013M", "H9TQ27ABJTMCUR", "H9HP27ABKMMDAR", "H9HP27ABUMMDAR", "KM4X6001KM"],
+            "A++16": ["KMQE10013M", "KMQ310013M", "KMQ820013M", "KMRE1000BM", "KMR8X0001M", "KMR8X0001A", "KMR820001M", "KMR310001M", "KMR31000BA", "H9TQ17ABJTACUR", "H9TQ17ABJTBCUR", "H9TQ17ABJTMCUR", "H9TQ17ADFTACUR", "H9TQ17ADFTMCUR", "H9TQ18ABJTMCUR", "KMQE60013M", "H9TQ17ABJTCCUR", "KMR31000BM", "KMGE6001BM", "H9TQ17ADFTBCUR"],
+            "PIL 128": ["KLUDG4U1EA", "THGAF8TOT43BAIR", "KLUEG8U1EA", "SDINADFA 128", "KLUDG8J1EB", "KLUDG8V1EE", "KLUDGAG1BD", "KLMDG4UCTA", "KLMDG4UHDB", "KLMDG4UCTB"],
+            "PIL 64": ["KLMCG8GEND", "KLMCG8WEBD", "KLMCG4JENB", "KLMCG4JETD", "KLUCG4J1ED", "KLUCG8G1BD", "H26M74002HMR", "H26M78103CCR", "JZ144", "H26M78208CMR", "THGBMH9C4LBAIL", "SDINADFA 64", "THGBF7G9L4LBATR"],
+            "PIL 32": ["KLMBG4GEAC", "KLMBG4GEND", "KLMBG4WEBC", "KLMBG4WEBD", "KLMBG2JENB", "KLMBG2JETD", "KLUBG4G1BD", "KLUBG4G1CE", "H26M64103EMR", "H26M64208FMR", "THGBMBG8D4KBAIR", "SDINADFA 32", "THGBF7G8K4BATR", "KLMCG8GEND", "KLMCG8WEBD", "KLMBG2JENB", "KLMCG4JENB", "KLMCG4JETD", "KLUCG4J1ED", "KLUCG8G1BD", "H26M74002HMR", "H26M78103CCR", "H26M78208CMR", "THGBMHG9C4LBAIL", "THGBF7G9L4LBATR", "SDINADFA-32G", "SDINADFA-64G"],
+            "PIL 16": ["KLMAG2GEAC", "KLMAG2GEND", "KLMAG2WEMB", "KLMAG2WEPD", "H26M5200EQIR", "H26M52103FMR", "H26M52208FPR", "THGBMBG7D2KBAIL", "THGBMBG7D4KBAIR", "THGBMFG7C1LBAIL", "THGBMHG7C1LBAIL", "SDINADFA-16G", "KLMAG1JENB", "KLMAG1JETD", "H9TP18A8JDMC"],
+            "A+-B": ["KMK8U000VM", "KMK8X000VM", "KMFE10012M", "KMFE60012M", "KMF820012M", "KMF310012M", "KMQ8X000SA"],
+            "A+-A": ["16EMCP16-EL3CV100", "16EMCP16-EL3DT527", "16EMCP16-EL3BT527", "16EMCP16-NL3DT527", "16EMCP16-NL3ES27", "16EMCP16-ML3BM500", "16MCP16-EGM610", "JY932", "JY950", "JZ008", "SDADF4AP-16G", "SDADL2BP-32G", "TYROIH331667RB", "TYEOHH221659RA", "TYEOHH221657RA", "TYEOHH221658RA", "TYEOHH221668RA", "H221657RA", "H221658RA", "H221659RA", "H331667RA", "H221668RA"],
+            "A+": ["16EMCP08-EL3BT527", "KMFN60012M", "KMF720012M", "KMQ7X000SA", "KMQ7X000SM", "KMQ72000SM", "KMQN10013M", "KMK3U000VM", "KMQ31000SM", "KMQ82000SM", "KMQ310013B", "KMRNW0001M", "KMR7X0001M", "KMI8U000MA", "KM18X000MM", "KMI2U000MA", "H9TQ64A8GTMCUR", "H9TQ64A8GTACUR", "H9TQ64ABJTMCUR", "H9TQ65A8GTMCUR", "SD9DS28K-8G", "SDADB48K-16G", "SDADL2AP-16G", "KMQ310006A", "KMQ310006M", "KMQN1000SM", "TDYOGH121661RA", "HTP64*", "H9TP65*", "KMK7X000VM"],
+            "PILIHAN A": ["KMQN10006M", "KMQN10006B"]
+        };
+
+        const databaseGrade = [];
+        for (const [grade, codes] of Object.entries(rawData)) {
+            codes.forEach(code => {
+                let brand = "IC eMMC";
+                if (code.startsWith("KM") || code.startsWith("KL")) brand = "Samsung";
+                else if (code.startsWith("H9") || code.startsWith("H2") || code.startsWith("HQ") || code.startsWith("HP")) brand = "SK Hynix";
+                else if (code.startsWith("JZ") || code.startsWith("JY")) brand = "Micron";
+                else if (code.startsWith("SD")) brand = "SanDisk";
+                else if (code.startsWith("THG")) brand = "Toshiba";
+                else if (code.startsWith("16E") || code.startsWith("16M")) brand = "Kingston";
+
+                databaseGrade.push({
+                    kategori: "Grade IC Mesin",
+                    merek: brand,
+                    tipe: code,
+                    grade: grade,
+                    keterangan: "Sortir " + grade + " — Database Dina PCB Palembang"
+                });
+            });
+        }
+
 
         let currentCategory = "Semua";
 
