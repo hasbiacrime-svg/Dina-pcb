@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dina PCB Palembang - Cek Grade IC & HP Rongsok</title>
+    <title>Dina PCB Palembang - Cek Grade IC & HP Android</title>
     <style>
         :root {
             --bg-body: #fff5f7;
@@ -14,11 +14,11 @@
             --border-color: #fbcfe8;
             --primary: #db2777;
             --primary-grad: linear-gradient(135deg, #ec4899, #be185d);
-            --badge-cat-bg: #fce7f3;
-            --badge-cat-text: #be185d;
-            --badge-grade-bg: #d1fae5;
-            --badge-grade-text: #065f46;
-            --shadow: 0 2px 6px rgba(219, 39, 119, 0.08);
+            --badge-grade-bg: #10b981;
+            --badge-grade-text: #ffffff;
+            --variant-bg: #f1f5f9;
+            --variant-text: #334155;
+            --shadow: 0 2px 8px rgba(219, 39, 119, 0.08);
         }
 
         body.dark {
@@ -30,274 +30,55 @@
             --border-color: #421c30;
             --primary: #f472b6;
             --primary-grad: linear-gradient(135deg, #f472b6, #db2777);
-            --badge-cat-bg: #421c30;
-            --badge-cat-text: #f9a8d4;
-            --badge-grade-bg: #064e3b;
-            --badge-grade-text: #6ee7b7;
-            --shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+            --badge-grade-bg: #059669;
+            --badge-grade-text: #ffffff;
+            --variant-bg: #2e1522;
+            --variant-text: #fbcfe8;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: var(--bg-body); color: var(--text-main); padding-bottom: 85px; transition: 0.2s; }
 
-        body {
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            transition: background-color 0.2s, color 0.2s;
-            line-height: 1.5;
-        }
+        header { background: var(--primary-grad); color: #fff; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 10px rgba(190, 24, 93, 0.25); }
+        .nav-container { max-width: 720px; margin: 0 auto; padding: 0 16px; height: 58px; display: flex; align-items: center; justify-content: space-between; }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; letter-spacing: 0.3px; }
+        .logo-box { width: 32px; height: 32px; background: #fff; color: #db2777; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px; }
+        .theme-btn { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.35); padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-        header {
-            background-color: var(--bg-card);
-            border-bottom: 1px solid var(--border-color);
-            position: sticky;
-            top: 0;
-            z-index: 50;
-        }
+        main { max-width: 720px; margin: 0 auto; padding: 18px 16px; }
 
-        .nav-container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 0 16px;
-            height: 64px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
+        .page-title { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+        .page-icon { width: 34px; height: 34px; border-radius: 8px; background: var(--bg-input); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 18px; border: 1px solid var(--border-color); }
+        .page-title h1 { font-size: 20px; font-weight: 800; }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: var(--text-main);
-        }
+        .search-bar-box { display: flex; gap: 8px; margin-bottom: 16px; }
+        .search-input { flex: 1; padding: 12px 14px; border-radius: 10px; border: 2px solid var(--primary); background: var(--bg-card); color: var(--text-main); font-size: 14px; outline: none; }
+        .search-btn { background: var(--primary-grad); color: #fff; border: none; padding: 0 18px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; }
 
-        .logo-box {
-            width: 36px;
-            height: 36px;
-            background: var(--primary-grad);
-            color: #ffffff;
-            border-radius: 9px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 16px;
-            box-shadow: 0 2px 5px rgba(219, 39, 119, 0.3);
-        }
+        .stats-bar { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); margin-bottom: 12px; font-weight: 600; }
 
-        .brand-name {
-            font-weight: 800;
-            font-size: 17px;
-            letter-spacing: -0.3px;
-        }
+        .list-stack { display: flex; flex-direction: column; gap: 12px; }
 
-        .theme-btn {
-            background-color: var(--bg-input);
-            color: var(--text-main);
-            border: 1px solid var(--border-color);
-            padding: 7px 12px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-        }
+        .item-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 14px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 14px; }
+        .phone-thumb { width: 58px; height: 74px; border-radius: 10px; background: #ffffff; border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; padding: 4px; }
+        .phone-thumb img { width: 100%; height: 100%; object-fit: contain; }
+        .ic-thumb { width: 52px; height: 52px; border-radius: 10px; background: #1e293b; color: #f472b6; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 11px; font-weight: 800; border: 2px solid #f472b6; }
 
-        main {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 28px 16px;
-        }
+        .item-info { flex: 1; min-width: 0; }
+        .item-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+        .brand-label { font-size: 11px; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.4px; }
+        .grade-pill { background: var(--badge-grade-bg); color: var(--badge-grade-text); font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+        .model-name { font-size: 15px; font-weight: 800; margin: 3px 0 7px 0; color: var(--text-main); }
+        .variant-tag { display: inline-block; background: var(--variant-bg); color: var(--variant-text); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border-color); }
 
-        .hero {
-            text-align: center;
-            margin-bottom: 24px;
-        }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg-card); border-top: 1px solid var(--border-color); display: flex; justify-content: space-around; padding: 8px 0 10px 0; z-index: 60; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
+        .nav-item { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text-muted); font-size: 11px; font-weight: 700; cursor: pointer; padding: 4px 16px; border-radius: 10px; }
+        .nav-item.active { color: var(--primary); }
+        .nav-icon { font-size: 18px; width: 34px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
+        .nav-item.active .nav-icon { background: var(--primary-grad); color: #fff; }
 
-        .hero-badge {
-            display: inline-block;
-            background-color: var(--badge-cat-bg);
-            color: var(--badge-cat-text);
-            font-size: 12px;
-            font-weight: 700;
-            padding: 4px 12px;
-            border-radius: 999px;
-            margin-bottom: 10px;
-            border: 1px solid var(--border-color);
-        }
-
-        .hero h1 {
-            font-size: 26px;
-            font-weight: 800;
-            margin-bottom: 6px;
-            letter-spacing: -0.5px;
-        }
-
-        .hero p {
-            color: var(--text-muted);
-            font-size: 14px;
-            max-width: 550px;
-            margin: 0 auto;
-        }
-
-        .search-panel {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 16px;
-            box-shadow: var(--shadow);
-            margin-bottom: 24px;
-        }
-
-        .tabs {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 14px;
-            overflow-x: auto;
-            padding-bottom: 4px;
-        }
-
-        .tab-btn {
-            background-color: var(--bg-input);
-            color: var(--text-muted);
-            border: 1px solid var(--border-color);
-            padding: 8px 14px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
-        .tab-btn.active {
-            background: var(--primary-grad);
-            color: #ffffff;
-            border-color: transparent;
-        }
-
-        .search-input {
-            width: 100%;
-            padding: 13px 16px;
-            border-radius: 10px;
-            border: 1px solid var(--border-color);
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            font-size: 15px;
-            outline: none;
-        }
-
-        .search-input:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.18);
-        }
-
-        .stats-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 14px;
-        }
-
-        .card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 16px;
-            box-shadow: var(--shadow);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .card-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .cat-badge {
-            background-color: var(--badge-cat-bg);
-            color: var(--badge-cat-text);
-            font-size: 11px;
-            font-weight: 700;
-            padding: 3px 9px;
-            border-radius: 6px;
-        }
-
-        .grade-badge {
-            background-color: var(--badge-grade-bg);
-            color: var(--badge-grade-text);
-            font-size: 12px;
-            font-weight: 800;
-            padding: 4px 11px;
-            border-radius: 999px;
-        }
-
-        .card-title {
-            font-size: 17px;
-            font-weight: 700;
-            margin-top: 4px;
-        }
-
-        .card-desc {
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        .features {
-            margin-top: 40px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 12px;
-        }
-
-        .feature-box {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 14px;
-        }
-
-        .feature-box h4 {
-            font-size: 14px;
-            font-weight: 700;
-            margin-bottom: 4px;
-            color: var(--primary);
-        }
-
-        .feature-box p {
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        footer {
-            border-top: 1px solid var(--border-color);
-            margin-top: 44px;
-            padding: 24px 16px;
-            text-align: center;
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 40px 16px;
-            color: var(--text-muted);
-            display: none;
-        }
+        .empty-state { text-align: center; padding: 40px 16px; color: var(--text-muted); display: none; font-size: 14px; }
     </style>
 </head>
 <body>
@@ -306,64 +87,286 @@
         <div class="nav-container">
             <div class="brand">
                 <div class="logo-box">DP</div>
-                <span class="brand-name">DINA PCB PALEMBANG</span>
+                <span>DINA PCB PALEMBANG</span>
             </div>
             <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙 Gelap</button>
         </div>
     </header>
 
     <main>
-        <div class="hero">
-            <span class="hero-badge">DATABASE GRADE PCB SCRAP</span>
-            <h1>Dina PCB Palembang</h1>
-            <p>Cek tingkatan grade IC mesin, HP Android, dan mesin PCB rongsok secara akurat, transparan, dan cepat.</p>
+        <div class="page-title">
+            <div class="page-icon" id="pageIcon">📱</div>
+            <h1 id="pageHeading">Grade HP Android</h1>
         </div>
 
-        <div class="search-panel">
-            <div class="tabs">
-                <button class="tab-btn active" onclick="selectCategory('Semua', this)">Semua Data</button>
-                <button class="tab-btn" onclick="selectCategory('Grade IC Mesin', this)">Grade IC Mesin</button>
-                <button class="tab-btn" onclick="selectCategory('Grade HP Android', this)">Grade HP Android</button>
-                <button class="tab-btn" onclick="selectCategory('HP Jadul', this)">HP Jadul</button>
-            </div>
-            <input type="text" id="searchInput" class="search-input" onkeyup="filterData()" placeholder="Cari kode IC, merek, atau tipe HP (misal: Samsung, MT6765V, A12)...">
+        <div class="search-bar-box">
+            <input type="text" id="searchInput" class="search-input" onkeyup="filterData()" placeholder="Contoh: Oppo A3s, Redmi 4X, Samsung A12...">
+            <button class="search-btn" onclick="filterData()">Cari</button>
         </div>
 
         <div class="stats-bar">
-            <span id="resultCount">Menampilkan 6 data</span>
-            <span>Update: 2026</span>
+            <span id="resultCount">Memuat data...</span>
+            <span>Dina PCB Palembang</span>
         </div>
 
-        <div class="grid" id="resultsGrid"></div>
-
-        <div class="empty-state" id="emptyState">
-            Data tidak ditemukan. Silakan coba kata kunci atau kategori lain.
-        </div>
-
-        <div class="features">
-            <div class="feature-box">
-                <h4>✓ Grade Akurat</h4>
-                
-                <p>Klasifikasi standar sortir mesin HP dan komponen IC.</p>
-            </div>
-            <div class="feature-box">
-                <h4>✓ Transparan</h4>
-                <p>Keterangan kondisi mesin dan kelengkapan kaleng jelas.</p>
-            </div>
-            <div class="feature-box">
-                <h4>✓ Pencarian Cepat</h4>
-                <p>Cek tipe HP atau kode IC langsung saat transaksi.</p>
-            </div>
-        </div>
+        <div class="list-stack" id="resultsList"></div>
+        <div class="empty-state" id="emptyState">Data tidak ditemukan. Coba ketik tipe HP atau kode IC lain.</div>
     </main>
 
-    <footer>
-        <p><strong>Dina PCB Palembang</strong> — Pusat Informasi & Sortir Grade PCB Scrap</p>
-        <p style="margin-top: 4px;">© 2026 Dina PCB Palembang. Hak cipta dilindungi.</p>
-    </footer>
+    <nav class="bottom-nav">
+        <button class="nav-item active" id="navAndroid" onclick="switchTab('Android')">
+            <div class="nav-icon">📱</div>
+            <span>Android</span>
+        </button>
+        <button class="nav-item" id="navIC" onclick="switchTab('Grade IC')">
+            <div class="nav-icon">🔲</div>
+            <span>Grade IC</span>
+        </button>
+    </nav>
+        <script>
+        const rawAndroid = [
+            ["SAMSUNG", "GALAXY J2 PRIME (G532G)", "1.5/8", "A+"],
+            ["SAMSUNG", "GALAXY J2 PRO (J250F)", "1.5/16", "A++ 16"],
+            ["SAMSUNG", "GALAXY J4 (J400F)", "2/16", "A++ 16"],
+            ["SAMSUNG", "GALAXY J4 PLUS (J415F)", "2/32", "A++ 2/32"],
+            ["SAMSUNG", "GALAXY J5 (2015 / J500G)", "1.5/8 • 3 IC", "PIL 8"],
+            ["SAMSUNG", "GALAXY J5 (2016 / J510FN)", "2/16 • 3 IC", "PIL 16"],
+            ["SAMSUNG", "GALAXY J5 PRO (J530Y)", "3/32 • 3 IC", "PIL 32"],
+            ["SAMSUNG", "GALAXY J6 (J600G)", "3/32", "A++ 3/32"],
+            ["SAMSUNG", "GALAXY J6 PLUS (J610F)", "3/32", "A++ 3/32"],
+            ["SAMSUNG", "GALAXY J6 PLUS (J610F)", "4/64", "A++ 64"],
+            ["SAMSUNG", "GALAXY J7 (2015 / J700F)", "1.5/16 • 3 IC", "PIL 16"],
+            ["SAMSUNG", "GALAXY J7 (2016 / J710FN)", "2/16 • 3 IC", "PIL 16"],
+            ["SAMSUNG", "GALAXY J7 CORE (J701F)", "2/16 • 3 IC", "PIL 16"],
+            ["SAMSUNG", "GALAXY J7 PRIME (G610F)", "3/32 • 3 IC", "PIL 32"],
+            ["SAMSUNG", "GALAXY J7 PRO (J730G)", "3/32 • 3 IC", "PIL 32"],
+            ["SAMSUNG", "GALAXY J7 PRO (J730G)", "3/64 • 3 IC", "PIL 64"],
+            ["SAMSUNG", "GALAXY J7 PLUS (C710F)", "4/32 • 3 IC", "PIL 32"],
+            ["SAMSUNG", "GALAXY A3 (2016 / A310F)", "1.5/16 • 3 IC", "PIL 16"],
+            ["SAMSUNG", "GALAXY A3 (2017 / A320F)", "2/16 • 3 IC", "PIL 16"],
+            ["SAMSUNG", "GALAXY A5 (2015 / A500F)", "2/16 • 3 IC", "PIL 16"],
+            ["SAMSUNG", "GALAXY A5 (2016 / A510F)", "2/16 • 3 IC", "PIL 16"],
+            ["SAMSUNG", "GALAXY A5 (2017 / A520F)", "3/32 • 3 IC", "PIL 32"],
+            ["SAMSUNG", "GALAXY A7 (2016 / A710F)", "3/16 • 3 IC", "PIL 16"],
+            ["SAMSUNG", "GALAXY A7 (2017 / A720F)", "3/32 • 3 IC", "PIL 32"],
+            ["SAMSUNG", "GALAXY A8 (2018 / A530F)", "4/32 • 3 IC", "PIL 32"],
+            ["SAMSUNG", "GALAXY A6 (A600G)", "3/32 • 3 IC", "PIL 32"],
+            ["SAMSUNG", "GALAXY A6 PLUS (A605G)", "4/32 • 3 IC", "PIL 32"],
+            ["SAMSUNG", "GALAXY A10 (A105F)", "2/32", "A++ 2/32"],
+            ["SAMSUNG", "GALAXY A10S (A107F)", "2/32", "A++ 2/32"],
+            ["SAMSUNG", "GALAXY A20 (A205F)", "3/32", "A++ 3/32"],
+            ["SAMSUNG", "GALAXY A20S (A207F)", "3/32 / 4/64", "A+"],
+            ["SAMSUNG", "GALAXY A30 (A305F)", "4/64", "A++ 64"],
+            ["SAMSUNG", "GALAXY A30S (A307G)", "4/64", "A++ 64"],
+            ["SAMSUNG", "GALAXY A50 (A505F)", "4/64", "A++ 64"],
+            ["SAMSUNG", "GALAXY A50 (A505F)", "6/128", "A++ 128"],
+            ["SAMSUNG", "GALAXY A50S (A507F)", "4/64", "A++ 64"],
+            ["SAMSUNG", "GALAXY A50S (A507F)", "6/128", "A++ 128"],
+            ["SAMSUNG", "GALAXY A51 (A515F)", "6/128 • 3 IC", "PIL 128"],
+            ["SAMSUNG", "GALAXY A70 (A705F)", "6/128 • 3 IC", "PIL 128"],
+            ["SAMSUNG", "GALAXY A71 (A715F)", "8/128 • 3 IC", "PIL 128"],
+            ["SAMSUNG", "GALAXY A01 (A015F)", "2/16", "A++ 16"],
+            ["SAMSUNG", "GALAXY A02 (A022F)", "3/32 • 3 IC", "PIL 32"],
+            ["SAMSUNG", "GALAXY A02S (A025F)", "3/32 • 3 IC", "PIL 32"],
+            ["SAMSUNG", "GALAXY A02S (A025F)", "4/64 • 3 IC", "PIL 64"],
+            ["SAMSUNG", "GALAXY A03 (A035F)", "3/32 • 3 IC", "PIL 32"],
+            ["SAMSUNG", "GALAXY A03 (A035F)", "4/64 • 3 IC", "PIL 64"],
+            ["SAMSUNG", "GALAXY A03S (A037F)", "4/64 • 3 IC", "PIL 64"],
+            ["SAMSUNG", "GALAXY A11 (A115F)", "3/32 • 3 IC", "PIL 32"],
+            ["SAMSUNG", "GALAXY A12 (A125F)", "4/128 • 3 IC", "PIL 128"],
+            ["SAMSUNG", "GALAXY A12 (A125F)", "6/128 • 3 IC", "PIL 128"],
+            ["SAMSUNG", "GALAXY A13 (A135F)", "4/128 • 3 IC", "PIL 128"],
+            ["SAMSUNG", "GALAXY A21S (A217F)", "3/32 • 3 IC", "PIL 32"],
+            ["SAMSUNG", "GALAXY A21S (A217F)", "6/64 • 3 IC", "PIL 64"],
+            ["SAMSUNG", "GALAXY A22 (A225F)", "6/128 • 3 IC", "PIL 128"],
+            ["SAMSUNG", "GALAXY A32 (A325F)", "6/128 • 3 IC", "PIL 128"],
+            ["SAMSUNG", "GALAXY M10 (M105F)", "2/16", "A++ 16"],
+            ["SAMSUNG", "GALAXY M20 (M205F)", "3/32", "A++ 3/32"],
+            ["SAMSUNG", "GALAXY M11 (M115F)", "3/32 • 3 IC", "PIL 32"],
+            ["SAMSUNG", "GALAXY M12 (M127F)", "4/64 • 3 IC", "PIL 64"],
+            ["SAMSUNG", "GALAXY S7 / S7 EDGE", "4/32 • 3 IC", "PIL 32"],
+            ["SAMSUNG", "GALAXY S8 / S8 PLUS", "4/64 • 3 IC", "PIL 64"],
+            ["SAMSUNG", "GALAXY S9 / S9 PLUS", "4/64 • 3 IC", "PIL 64"],
+            ["SAMSUNG", "GALAXY NOTE 5 (N9208)", "4/32 • 3 IC", "PIL 32"],
+            ["SAMSUNG", "GALAXY NOTE 8 (N950F)", "6/64 • 3 IC", "PIL 64"],
+            ["XIAOMI", "MI 4 / MI 4I / MI 4C", "2/16 • 3 IC", "PIL 16"],
+            ["XIAOMI", "MI 5 / MI 5S", "3/32 • 3 IC", "PIL 32"],
+            ["XIAOMI", "MI 5", "3/64 • 3 IC", "PIL 64"],
+            ["XIAOMI", "REDMI NOTE 3 PRO (KENZO)", "2/16 • 3 IC", "PIL 16"],
+            ["XIAOMI", "REDMI NOTE 3 PRO (KENZO)", "3/32 • 3 IC", "PIL 32"],
+            ["XIAOMI", "REDMI 3 / 3S / 3X / 3 PRO", "2/16", "A++ 16"],
+            ["XIAOMI", "REDMI 3S / 3 PRO", "3/32", "A++ 3/32"],
+            ["XIAOMI", "REDMI 4A", "2/16", "A++ 16"],
+            ["XIAOMI", "REDMI 4A", "2/32", "A++ 2/32"],
+            ["XIAOMI", "REDMI 4X", "2/16", "A++ 16"],
+            ["XIAOMI", "REDMI 4X", "3/32", "A++ 3/32"],
+            ["XIAOMI", "REDMI 4X", "4/64", "A++ 64"],
+            ["XIAOMI", "REDMI 5A", "2/16", "A++ 16"],
+            ["XIAOMI", "REDMI 5A", "3/32", "A++ 3/32"],
+            ["XIAOMI", "REDMI 5", "2/16", "A++ 16"],
+            ["XIAOMI", "REDMI 5", "3/32", "A++ 3/32"],
+            ["XIAOMI", "REDMI 5 PLUS", "3/32", "A++ 3/32"],
+            ["XIAOMI", "REDMI 5 PLUS", "4/64", "A++ 64"],
+            ["XIAOMI", "REDMI 6A", "2/16", "A++ 16"],
+            ["XIAOMI", "REDMI 6A", "2/32", "A++ 2/32"],
+            ["XIAOMI", "REDMI 6", "3/32", "A++ 3/32"],
+            ["XIAOMI", "REDMI 6", "4/64", "A++ 64"],
+            ["XIAOMI", "REDMI 7A", "2/16", "A++ 16"],
+            ["XIAOMI", "REDMI 7", "2/16", "A++ 16"],
+            ["XIAOMI", "REDMI 7", "3/32", "A++ 3/32"],
+            ["XIAOMI", "REDMI 8A / 8A PRO", "2/32", "A++ 2/32"],
+            ["XIAOMI", "REDMI 8", "3/32", "A++ 3/32"],
+            ["XIAOMI", "REDMI 8", "4/64", "A++ 64"],
+            ["XIAOMI", "REDMI 9A", "2/32 • 3 IC", "PIL 32"],
+            ["XIAOMI", "REDMI 9A", "3/32 • 3 IC", "PIL 32"],
+            ["XIAOMI", "REDMI 9C", "3/32 • 3 IC", "PIL 32"],
+            ["XIAOMI", "REDMI 9C", "4/64 • 3 IC", "PIL 64"],
+            ["XIAOMI", "REDMI 9", "3/32 • 3 IC", "PIL 32"],
+            ["XIAOMI", "REDMI 9", "4/64 • 3 IC", "PIL 64"],
+            ["XIAOMI", "REDMI 9T", "4/64 / 6/128 (UFS)", "A+"],
+            ["XIAOMI", "REDMI 10", "4/64 • 3 IC", "PIL 64"],
+            ["XIAOMI", "REDMI 10", "6/128 • 3 IC", "PIL 128"],
+            ["XIAOMI", "REDMI NOTE 4 / 4X (MIDO)", "3/32", "A++ 3/32"],
+            ["XIAOMI", "REDMI NOTE 4X (MIDO)", "4/64", "A++ 64"],
+            ["XIAOMI", "REDMI NOTE 5A", "2/16", "A++ 16"],
+            ["XIAOMI", "REDMI NOTE 5A PRIME", "3/32", "A++ 3/32"],
+            ["XIAOMI", "REDMI NOTE 5 PRO (WHYRED)", "3/32", "A++ 3/32"],
+            ["XIAOMI", "REDMI NOTE 5 PRO (WHYRED)", "4/64", "A++ 64"],
+            ["XIAOMI", "REDMI NOTE 6 PRO", "3/32", "A++ 3/32"],
+            ["XIAOMI", "REDMI NOTE 6 PRO", "4/64", "A++ 64"],
+            ["XIAOMI", "REDMI NOTE 7", "3/32", "A++ 3/32"],
+            ["XIAOMI", "REDMI NOTE 7", "4/64", "A++ 64"],
+            ["XIAOMI", "REDMI NOTE 7", "4/128", "A++ 128"],
+            ["XIAOMI", "REDMI NOTE 8", "3/32", "A++ 3/32"],
+            ["XIAOMI", "REDMI NOTE 8", "4/64", "A++ 64"],
+            ["XIAOMI", "REDMI NOTE 8", "6/128", "A++ 128"],
+            ["XIAOMI", "REDMI NOTE 8 PRO", "6/64 • 3 IC", "PIL 64"],
+            ["XIAOMI", "REDMI NOTE 8 PRO", "6/128 • 3 IC", "PIL 128"],
+            ["XIAOMI", "REDMI NOTE 9", "4/64 • 3 IC", "PIL 64"],
+            ["XIAOMI", "REDMI NOTE 9", "6/128 • 3 IC", "PIL 128"],
+            ["XIAOMI", "REDMI NOTE 9 PRO", "6/64 / 8/128 (UFS)", "A+"],
+            ["XIAOMI", "REDMI NOTE 10 / 10S", "4/64 / 6/128 (UFS)", "A+"],
+            ["XIAOMI", "POCO M3", "4/64 / 6/128 (UFS)", "A+"],
+            ["XIAOMI", "POCO X3 NFC", "6/64 / 8/128 (UFS)", "A+"],
+            ["OPPO", "OPPO NEO 7 (A33W)", "1/16", "A+-B"],
+            ["OPPO", "OPPO A37 / A37F", "2/16", "A++ 16"],
+            ["OPPO", "OPPO A39 / A57", "3/32", "A++ 3/32"],
+            ["OPPO", "OPPO F1S (A1601)", "3/32 • 3 IC", "PIL 32"],
+            ["OPPO", "OPPO F1S (A1601)", "4/64 • 3 IC", "PIL 64"],
+            ["OPPO", "OPPO R7S / R7 LITE", "3/32 • 3 IC", "PIL 32"],
+            ["OPPO", "OPPO F1 PLUS (X9009)", "4/64", "A+"],
+            ["OPPO", "OPPO A71", "2/16", "A++ 16"],
+            ["OPPO", "OPPO A71 (2018)", "3/16", "A++ 16"],
+            ["OPPO", "OPPO A83", "2/16", "A++ 16"],
+            ["OPPO", "OPPO A83", "3/32", "A++ 3/32"],
+            ["OPPO", "OPPO A3S", "2/16", "A++ 16"],
+            ["OPPO", "OPPO A3S", "3/32", "A++ 3/32"],
+            ["OPPO", "OPPO A5S", "2/32", "A++ 2/32"],
+            ["OPPO", "OPPO A5S", "3/32", "A++ 3/32"],
+            ["OPPO", "OPPO A7", "4/64", "A++ 64"],
+            ["OPPO", "OPPO A1K", "2/32", "A++ 2/32"],
+            ["OPPO", "OPPO A5 (2020)", "3/64", "A++ 64"],
+            ["OPPO", "OPPO A5 (2020)", "4/128", "A++ 128"],
+            ["OPPO", "OPPO A9 (2020)", "8/128", "A++ 128"],
+            ["OPPO", "OPPO A11K", "2/32", "A++ 2/32"],
+            ["OPPO", "OPPO A12", "3/32", "A++ 3/32"],
+            ["OPPO", "OPPO A12", "4/64", "A++ 64"],
+            ["OPPO", "OPPO A15", "3/32", "A++ 3/32"],
+            ["OPPO", "OPPO A15S", "4/64", "A++ 64"],
+            ["OPPO", "OPPO A16", "3/32", "A++ 3/32"],
+            ["OPPO", "OPPO A16", "4/64", "A++ 64"],
+            ["OPPO", "OPPO A31", "4/128", "A++ 128"],
+            ["OPPO", "OPPO A52", "6/128 • 3 IC", "PIL 128"],
+            ["OPPO", "OPPO A53", "4/64 • 3 IC", "PIL 64"],
+            ["OPPO", "OPPO A53", "6/128 • 3 IC", "PIL 128"],
+            ["OPPO", "OPPO A54", "4/64 • 3 IC", "PIL 64"],
+            ["OPPO", "OPPO A54", "6/128 • 3 IC", "PIL 128"],
+            ["OPPO", "OPPO F5", "4/32", "A++ 3/32"],
+            ["OPPO", "OPPO F5", "6/64", "A++ 64"],
+            ["OPPO", "OPPO F7", "4/64", "A++ 64"],
+            ["OPPO", "OPPO F7", "6/128", "A++ 128"],
+            ["OPPO", "OPPO F9", "4/64", "A++ 64"],
+            ["OPPO", "OPPO F9", "6/64", "A++ 64"],
+            ["OPPO", "OPPO F11 / F11 PRO", "4/128", "A++ 128"],
+            ["OPPO", "OPPO RENO 2F", "8/128", "A++ 128"],
+            ["OPPO", "OPPO RENO 4 / 4F", "8/128 • 3 IC", "PIL 128"],
+            ["OPPO", "OPPO RENO 5", "8/128 • 3 IC", "PIL 128"],
+            ["VIVO", "VIVO V3 / V3 MAX", "3/32 • 3 IC", "PIL 32"],
+            ["VIVO", "VIVO Y53", "2/16", "A++ 16"],
+            ["VIVO", "VIVO Y55 / Y55S", "2/16", "A++ 16"],
+            ["VIVO", "VIVO Y65", "3/16", "A++ 16"],
+            ["VIVO", "VIVO Y69", "3/32", "A++ 3/32"],
+            ["VIVO", "VIVO Y71", "2/16", "A++ 16"],
+            ["VIVO", "VIVO Y71", "3/32", "A++ 3/32"],
+            ["VIVO", "VIVO Y81", "3/16", "A++ 16"],
+            ["VIVO", "VIVO Y81", "3/32", "A++ 3/32"],
+            ["VIVO", "VIVO Y83", "4/32", "A++ 3/32"],
+            ["VIVO", "VIVO Y91C", "2/32", "A++ 2/32"],
+            ["VIVO", "VIVO Y91", "2/16", "A++ 16"],
+            ["VIVO", "VIVO Y93", "3/32", "A++ 3/32"],
+            ["VIVO", "VIVO Y95", "4/32", "A++ 3/32"],
+            ["VIVO", "VIVO Y12", "3/32", "A++ 3/32"],
+            ["VIVO", "VIVO Y12", "3/64", "A++ 64"],
+            ["VIVO", "VIVO Y12S", "3/32 • 3 IC", "PIL 32"],
+            ["VIVO", "VIVO Y15", "4/64", "A++ 64"],
+            ["VIVO", "VIVO Y17", "4/128", "A++ 128"],
+            ["VIVO", "VIVO Y19", "6/128", "A++ 128"],
+            ["VIVO", "VIVO Y20 / Y20S", "3/64 • 3 IC", "PIL 64"],
+            ["VIVO", "VIVO Y20S", "8/128 • 3 IC", "PIL 128"],
+            ["VIVO", "VIVO Y21", "4/64 • 3 IC", "PIL 64"],
+            ["VIVO", "VIVO Y30", "4/128 • 3 IC", "PIL 128"],
+            ["VIVO", "VIVO Y50", "8/128 • 3 IC", "PIL 128"],
+            ["VIVO", "VIVO V5 / V5S", "4/32", "A++ 3/32"],
+            ["VIVO", "VIVO V5S", "4/64", "A++ 64"],
+            ["VIVO", "VIVO V7", "4/32", "A++ 3/32"],
+            ["VIVO", "VIVO V7 PLUS", "4/64", "A++ 64"],
+            ["VIVO", "VIVO V9", "4/64", "A++ 64"],
+            ["VIVO", "VIVO V11 / V11 PRO", "6/64", "A++ 64"],
+            ["VIVO", "VIVO V15", "6/64", "A++ 64"],
+            ["REALME", "REALME C1", "2/16", "A++ 16"],
+            ["REALME", "REALME C2", "2/16", "A++ 16"],
+            ["REALME", "REALME C2", "3/32", "A++ 3/32"],
+            ["REALME", "REALME C3", "3/32", "A++ 3/32"],
+            ["REALME", "REALME C11", "2/32 • 3 IC", "PIL 32"],
+            ["REALME", "REALME C11", "3/32 • 3 IC", "PIL 32"],
+            ["REALME", "REALME C12", "3/32 • 3 IC", "PIL 32"],
+            ["REALME", "REALME C15", "4/64 • 3 IC", "PIL 64"],
+            ["REALME", "REALME C17", "6/256 • 3 IC", "PIL 256"],
+            ["REALME", "REALME C21 / C21Y", "4/64 • 3 IC", "PIL 64"],
+            ["REALME", "REALME 2 / 2 PRO", "4/64", "A++ 64"],
+            ["REALME", "REALME 3", "3/32", "A++ 3/32"],
+            ["REALME", "REALME 3", "4/64", "A++ 64"],
+            ["REALME", "REALME 5 / 5I", "3/32", "A++ 3/32"],
+            ["REALME", "REALME 5 / 5I", "4/64", "A++ 64"],
+            ["REALME", "REALME 5 PRO", "4/128", "A++ 128"],
+            ["REALME", "REALME 6 / 6 PRO", "8/128", "A++ 128"],
+            ["ASUS", "ASUS ZENFONE 2 (ZE551ML)", "4/32 • 3 IC", "PIL 32"],
+            ["ASUS", "ASUS ZENFONE 2 (ZE551ML)", "4/64 • 3 IC", "PIL 64"],
+            ["ASUS", "ASUS ZENFONE 3 (ZE520KL)", "3/32 • 3 IC", "PIL 32"],
+            ["ASUS", "ASUS ZENFONE 3 (ZE552KL)", "4/64 • 3 IC", "PIL 64"],
+            ["ASUS", "ASUS MAX PLUS M1", "3/32", "A++ 32.B"],
+            ["ASUS", "ASUS MAX PLUS M1", "4/64", "A++ 64"],
+            ["ASUS", "ASUS MAX PRO M1", "3/32", "A++ 32.B"],
+            ["ASUS", "ASUS MAX PRO M1", "4/64", "A++ 64"],
+            ["ASUS", "ASUS MAX PRO M2", "4/64", "A++ 64"],
+            ["INFINIX", "INFINIX SMART 4 / SMART 5", "2/32 • 3 IC", "PIL 32"],
+            ["INFINIX", "INFINIX HOT 8", "4/64", "A++ 64"],
+            ["INFINIX", "INFINIX HOT 9 PLAY", "2/32 • 3 IC", "PIL 32"],
+            ["INFINIX", "INFINIX HOT 9 PLAY", "4/64 • 3 IC", "PIL 64"],
+            ["INFINIX", "INFINIX HOT 10 PLAY", "4/64 • 3 IC", "PIL 64"],
+            ["INFINIX", "INFINIX NOTE 8", "6/128 • 3 IC", "PIL 128"],
+            ["LENOVO", "LENOVO VIBE K4 NOTE", "3/16 • 3 IC", "PIL 16"],
+            ["LENOVO", "LENOVO VIBE K5 PLUS", "2/16 • 3 IC", "PIL 16"],
+            ["LENOVO", "LENOVO A6000 / A7000", "2/16", "A++ 16"]
+        ];
+        const dataAndroid = rawAndroid.map(item => ({
+            merek: item[0],
+            tipe: item[1],
+            varian: "Variant: " + item[2],
+            grade: item[3]
+        }));
 
-    <script>
-                const rawData = {
+        const rawIC = {
             "A++256": ["H9HQ21AFAMAD", "KM8F9001JM"],
             "A++128": ["KM8V8001JM", "HQ16AFAMMDAR", "HP16AECMMDAR", "KM8V7001JM", "KMDV6001DM", "KM5V7001DM", "KM3V6001CM", "KM2V7001CM", "KM5L9001DM", "KMRV50014M", "KMWV50017M", "KMDV6001DB", "KMDV6001DA", "KM2V8001CM", "H9HQ15AECMADAR", "H9HQ15AECMBDAR", "KM5V8001DM", "KM2L9001CM", "KM8V7001JA", "KM8V9001JM", "KMWV6001JM", "KMBL9001JM", "KMAG9001PM", "JZ103", "JZ150", "JZ151", "JZ187", "JZ266", "JZ385"],
             "A++64": ["KMRV10014M", "KMRV000BM", "KMRV50014M", "KMWC10017M", "KMWV50017M", "KMWC10016M", "KMDH6001DM", "KMGP6001BM", "KM3H6001CM", "HP52ACPMMDAR", "HP52ADAMADAR", "HP52AECMMDBR", "4DR128G", "TQ52ACLTMCUR", "KMRH60014A", "KMRH60014M", "KMRC10014M", "HP53AC", "HQ52AC", "H9HQ53ACPMMDAR", "H9HQ54ACPMMDAR", "KM5H7001DM", "KM5P9001DM", "KM5P8001DM", "KM5C7001DM", "KMDC6001DM", "H9HQ53AECMMDAR", "H9HQ54AECMMDAR", "KM3P6001CM", "KM2H7001CM", "KM2P9001CM", "JZ128", "JZ186", "JZ109", "JZ177", "JZ168", "JZ481"],
@@ -372,96 +375,10 @@
             "A++16": ["KMQE10013M", "KMQ310013M", "KMQ820013M", "KMRE1000BM", "KMR8X0001M", "KMR8X0001A", "KMR820001M", "KMR310001M", "KMR31000BA", "H9TQ17ABJTACUR", "H9TQ17ABJTBCUR", "H9TQ17ABJTMCUR", "H9TQ17ADFTACUR", "H9TQ17ADFTMCUR", "H9TQ18ABJTMCUR", "KMQE60013M", "H9TQ17ABJTCCUR", "KMR31000BM", "KMGE6001BM", "H9TQ17ADFTBCUR"],
             "PIL 128": ["KLUDG4U1EA", "THGAF8TOT43BAIR", "KLUEG8U1EA", "SDINADFA 128", "KLUDG8J1EB", "KLUDG8V1EE", "KLUDGAG1BD", "KLMDG4UCTA", "KLMDG4UHDB", "KLMDG4UCTB"],
             "PIL 64": ["KLMCG8GEND", "KLMCG8WEBD", "KLMCG4JENB", "KLMCG4JETD", "KLUCG4J1ED", "KLUCG8G1BD", "H26M74002HMR", "H26M78103CCR", "JZ144", "H26M78208CMR", "THGBMH9C4LBAIL", "SDINADFA 64", "THGBF7G9L4LBATR"],
-            "PIL 32": ["KLMBG4GEAC", "KLMBG4GEND", "KLMBG4WEBC", "KLMBG4WEBD", "KLMBG2JENB", "KLMBG2JETD", "KLUBG4G1BD", "KLUBG4G1CE", "H26M64103EMR", "H26M64208FMR", "THGBMBG8D4KBAIR", "SDINADFA 32", "THGBF7G8K4BATR", "KLMCG8GEND", "KLMCG8WEBD", "KLMBG2JENB", "KLMCG4JENB", "KLMCG4JETD", "KLUCG4J1ED", "KLUCG8G1BD", "H26M74002HMR", "H26M78103CCR", "H26M78208CMR", "THGBMHG9C4LBAIL", "THGBF7G9L4LBATR", "SDINADFA-32G", "SDINADFA-64G"],
+            "PIL 32": ["KLMBG4GEAC", "KLMBG4GEND", "KLMBG4WEBC", "KLMBG4WEBD", "KLMBG2JENB", "KLMBG2JETD", "KLUBG4G1BD", "KLUBG4G1CE", "H26M64103EMR", "H26M64208FMR", "THGBMBG8D4KBAIR", "SDINADFA 32", "THGBF7G8K4BATR", "SDINADFA-32G", "SDINADFA-64G"],
             "PIL 16": ["KLMAG2GEAC", "KLMAG2GEND", "KLMAG2WEMB", "KLMAG2WEPD", "H26M5200EQIR", "H26M52103FMR", "H26M52208FPR", "THGBMBG7D2KBAIL", "THGBMBG7D4KBAIR", "THGBMFG7C1LBAIL", "THGBMHG7C1LBAIL", "SDINADFA-16G", "KLMAG1JENB", "KLMAG1JETD", "H9TP18A8JDMC"],
             "A+-B": ["KMK8U000VM", "KMK8X000VM", "KMFE10012M", "KMFE60012M", "KMF820012M", "KMF310012M", "KMQ8X000SA"],
             "A+-A": ["16EMCP16-EL3CV100", "16EMCP16-EL3DT527", "16EMCP16-EL3BT527", "16EMCP16-NL3DT527", "16EMCP16-NL3ES27", "16EMCP16-ML3BM500", "16MCP16-EGM610", "JY932", "JY950", "JZ008", "SDADF4AP-16G", "SDADL2BP-32G", "TYROIH331667RB", "TYEOHH221659RA", "TYEOHH221657RA", "TYEOHH221658RA", "TYEOHH221668RA", "H221657RA", "H221658RA", "H221659RA", "H331667RA", "H221668RA"],
             "A+": ["16EMCP08-EL3BT527", "KMFN60012M", "KMF720012M", "KMQ7X000SA", "KMQ7X000SM", "KMQ72000SM", "KMQN10013M", "KMK3U000VM", "KMQ31000SM", "KMQ82000SM", "KMQ310013B", "KMRNW0001M", "KMR7X0001M", "KMI8U000MA", "KM18X000MM", "KMI2U000MA", "H9TQ64A8GTMCUR", "H9TQ64A8GTACUR", "H9TQ64ABJTMCUR", "H9TQ65A8GTMCUR", "SD9DS28K-8G", "SDADB48K-16G", "SDADL2AP-16G", "KMQ310006A", "KMQ310006M", "KMQN1000SM", "TDYOGH121661RA", "HTP64*", "H9TP65*", "KMK7X000VM"],
             "PILIHAN A": ["KMQN10006M", "KMQN10006B"]
         };
-
-        const databaseGrade = [];
-        for (const [grade, codes] of Object.entries(rawData)) {
-            codes.forEach(code => {
-                let brand = "IC eMMC";
-                if (code.startsWith("KM") || code.startsWith("KL")) brand = "Samsung";
-                else if (code.startsWith("H9") || code.startsWith("H2") || code.startsWith("HQ") || code.startsWith("HP")) brand = "SK Hynix";
-                else if (code.startsWith("JZ") || code.startsWith("JY")) brand = "Micron";
-                else if (code.startsWith("SD")) brand = "SanDisk";
-                else if (code.startsWith("THG")) brand = "Toshiba";
-                else if (code.startsWith("16E") || code.startsWith("16M")) brand = "Kingston";
-
-                databaseGrade.push({
-                    kategori: "Grade IC Mesin",
-                    merek: brand,
-                    tipe: code,
-                    grade: grade,
-                    keterangan: "Sortir " + grade + " — Database Dina PCB Palembang"
-                });
-            });
-        }
-
-
-        let currentCategory = "Semua";
-
-        function renderCards(list) {
-            const grid = document.getElementById("resultsGrid");
-            const empty = document.getElementById("emptyState");
-            const count = document.getElementById("resultCount");
-
-            grid.innerHTML = "";
-            count.textContent = "Menampilkan " + list.length + " data";
-
-            if (list.length === 0) {
-                empty.style.display = "block";
-                return;
-            }
-            empty.style.display = "none";
-
-            list.forEach(item => {
-                const card = document.createElement("div");
-                card.className = "card";
-                card.innerHTML = `
-                    <div>
-                        <div class="card-top">
-                            <span class="cat-badge">${item.kategori}</span>
-                            <span class="grade-badge">${item.grade}</span>
-                        </div>
-                        <div class="card-title">${item.merek} - ${item.tipe}</div>
-                    </div>
-                    <div class="card-desc">${item.keterangan}</div>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        function selectCategory(cat, btnElement) {
-            currentCategory = cat;
-            document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
-            btnElement.classList.add("active");
-            filterData();
-        }
-
-        function filterData() {
-            const keyword = document.getElementById("searchInput").value.toLowerCase();
-            const filtered = databaseGrade.filter(item => {
-                const matchCat = (currentCategory === "Semua") || (item.kategori === currentCategory);
-                const matchKey = item.merek.toLowerCase().includes(keyword) ||
-                                 item.tipe.toLowerCase().includes(keyword) ||
-                                 item.grade.toLowerCase().includes(keyword) ||
-                                 item.keterangan.toLowerCase().includes(keyword);
-                return matchCat && matchKey;
-            });
-            renderCards(filtered);
-        }
-
-        function toggleTheme() {
-            document.body.classList.toggle("dark");
-            const btn = document.getElementById("themeBtn");
-            btn.textContent = document.body.classList.contains("dark") ? "☀️ Terang" : "🌙 Gelap";
-        }
-
-        renderCards(databaseGrade);
-    </script>
-</body>
-</html>
