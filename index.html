@@ -398,20 +398,17 @@
 
         let activeTab = "Android";
 
-                function getPhoneImageUrl(merek, tipe) {
-            let cleanName = tipe.toLowerCase()
-                .replace(/\(.*?\)/g, "")
-                .split("/")[0]
-                .trim();
-
-            if (!cleanName.startsWith(merek.toLowerCase()) {
+                        function getPhoneImageUrl(merek, tipe) {
+            let cleanName = tipe.toLowerCase().replace(/\(.*?\)/g, "").trim();
+            cleanName = cleanName.split("/")[0].trim();
+            if (!cleanName.startsWith(merek.toLowerCase())) {
                 cleanName = merek.toLowerCase() + " " + cleanName;
             }
-
             const query = encodeURIComponent(cleanName + " smartphone");
-                        return "https://" + "tse2.mm.bing.net/th?q=" + query + "&w=160&h=200";
-
+            return "https://" + "tse2.mm.bing.net/th?q=" + query + "&w=160&h=200";
         }
+
+        
 
 
         function switchTab(tab) {
