@@ -398,29 +398,21 @@
 
         let activeTab = "Android";
 
-        function getPhoneImageUrl(merek, tipe) {
+                function getPhoneImageUrl(merek, tipe) {
             let cleanName = tipe.toLowerCase()
                 .replace(/\(.*?\)/g, "")
                 .split("/")[0]
                 .trim();
 
-            const brandLower = merek.toLowerCase();
-            if (!cleanName.startsWith(brandLower) && brandLower !== "xiaomi") {
-                cleanName = brandLower + " " + cleanName;
-            } else if (brandLower === "xiaomi" && !cleanName.startsWith("xiaomi") && !cleanName.startsWith("redmi") && !cleanName.startsWith("poco")) {
-                cleanName = "xiaomi " + cleanName;
+            if (!cleanName.startsWith(merek.toLowerCase()) {
+                cleanName = merek.toLowerCase() + " " + cleanName;
             }
 
-            if (cleanName.startsWith("redmi ") || cleanName.startsWith("poco ")) {
-                cleanName = "xiaomi " + cleanName;
-            }
-            if (cleanName.includes("asus max")) {
-                cleanName = cleanName.replace("asus ", "asus zenfone ");
-            }
+            const query = encodeURIComponent(cleanName + " smartphone");
+                        return "https://" + "tse2.mm.bing.net/th?q=" + query + "&w=160&h=200";
 
-            const slug = cleanName.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-            return `https://gsmarena.com{slug}.jpg`;
         }
+
 
         function switchTab(tab) {
             activeTab = tab;
