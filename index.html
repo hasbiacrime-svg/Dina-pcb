@@ -4,151 +4,344 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dina PCB Palembang - Cek Grade IC & HP Rongsok</title>
-    <!-- Menggunakan Tailwind CSS untuk desain modern -->
-    <script src="https://tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
+    <style>
+        :root {
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-input: #f1f5f9;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --primary: #2563eb;
+            --badge-cat-bg: #dbeafe;
+            --badge-cat-text: #1e40af;
+            --badge-grade-bg: #d1fae5;
+            --badge-grade-text: #065f46;
+            --shadow: 0 1px 3px rgba(0,0,0,0.08);
         }
-    </script>
-</head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 font-sans">
 
-    <!-- Header / Navigasi -->
-    <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-10">
-        <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-lg">
-                    DP
-                </div>
-                <span class="font-extrabold tracking-tight text-lg">DINA PCB PALEMBANG</span>
+        body.dark {
+            --bg-body: #020617;
+            --bg-card: #0f172a;
+            --bg-input: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #1e293b;
+            --primary: #3b82f6;
+            --badge-cat-bg: #1e3a8a;
+            --badge-cat-text: #93c5fd;
+            --badge-grade-bg: #064e3b;
+            --badge-grade-text: #6ee7b7;
+            --shadow: 0 1px 3px rgba(0,0,0,0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            transition: background-color 0.2s, color 0.2s;
+            line-height: 1.5;
+        }
+
+        header {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .nav-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 16px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-main);
+        }
+
+        .logo-box {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 16px;
+        }
+
+        .brand-name {
+            font-weight: 800;
+            font-size: 17px;
+            letter-spacing: -0.3px;
+        }
+
+        .theme-btn {
+            background-color: var(--bg-input);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 28px 16px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: var(--badge-cat-bg);
+            color: var(--badge-cat-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 14px;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .search-panel {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .tab-btn {
+            background-color: var(--bg-input);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-input);
+            color: var(--text-main);
+            font-size: 15px;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 14px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cat-badge {
+            background-color: var(--badge-cat-bg);
+            color: var(--badge-cat-text);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 6px;
+        }
+
+        .grade-badge {
+            background-color: var(--badge-grade-bg);
+            color: var(--badge-grade-text);
+            font-size: 12px;
+            font-weight: 800;
+            padding: 4px 11px;
+            border-radius: 999px;
+        }
+
+        .card-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .features {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .feature-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .feature-box h4 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .feature-box p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        footer {
+            border-top: 1px solid var(--border-color);
+            margin-top: 44px;
+            padding: 24px 16px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 16px;
+            color: var(--text-muted);
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="brand">
+                <div class="logo-box">DP</div>
+                <span class="brand-name">DINA PCB PALEMBANG</span>
             </div>
-            <!-- Tombol Dark Mode -->
-            <button onclick="toggleDarkMode()" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm font-medium">
-                🌓 Tema
-            </button>
+            <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙 Gelap</button>
         </div>
     </header>
 
-    <!-- Konten Utama -->
-    <main class="max-w-4xl mx-auto px-4 py-8">
-        <!-- Hero Section -->
-        <div class="text-center mb-8">
-            <h1 class="text-2xl md:text-3xl font-extrabold mb-2">Dina PCB Palembang</h1>
-            <p class="text-slate-600 dark:text-slate-400 text-sm md:text-base">
-                Cek grade IC mesin, HP Android, dan mesin PCB rongsok dengan cepat.
-            </p>
+    <main>
+        <div class="hero">
+            <span class="hero-badge">DATABASE GRADE PCB SCRAP</span>
+            <h1>Dina PCB Palembang</h1>
+            <p>Cek tingkatan grade IC mesin, HP Android, dan mesin PCB rongsok secara akurat, transparan, dan cepat.</p>
         </div>
 
-        <!-- Kotak Pencarian & Filter -->
-        <div class="bg-white dark:bg-slate-900 p-4 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 mb-6">
-            <div class="flex flex-col md:flex-row gap-3">
-                <input 
-                    type="text" 
-                    id="searchInput" 
-                    onkeyup="filterData()" 
-                    placeholder="Ketik kode IC, merek, atau tipe HP (misal: Samsung, MediaTek)..." 
-                    class="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                >
-                <select 
-                    id="categoryFilter" 
-                    onchange="filterData()" 
-                    class="px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                >
-                    <option value="Semua">Semua Kategori</option>
-                    <option value="HP Android">HP Android</option>
-                    <option value="IC Mesin">IC Mesin</option>
-                    <option value="HP Jadul">HP Jadul</option>
-                </select>
+        <div class="search-panel">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="selectCategory('Semua', this)">Semua Data</button>
+                <button class="tab-btn" onclick="selectCategory('Grade IC Mesin', this)">Grade IC Mesin</button>
+                <button class="tab-btn" onclick="selectCategory('Grade HP Android', this)">Grade HP Android</button>
+                <button class="tab-btn" onclick="selectCategory('HP Jadul', this)">HP Jadul</button>
             </div>
+            <input type="text" id="searchInput" class="search-input" onkeyup="filterData()" placeholder="Cari kode IC, merek, atau tipe HP (misal: Samsung, MT6765V, A12)...">
         </div>
 
-        <!-- Hasil Pencarian (Daftar Kartu) -->
-        <div id="resultsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Data akan otomatis muncul di sini -->
+        <div class="stats-bar">
+            <span id="resultCount">Menampilkan 6 data</span>
+            <span>Update: 2026</span>
         </div>
 
-        <!-- Pesan jika tidak ditemukan -->
-        <div id="noResults" class="hidden text-center py-12 text-slate-500">
-            Data tidak ditemukan. Coba kata kunci lain.
+        <div class="grid" id="resultsGrid"></div>
+
+        <div class="empty-state" id="emptyState">
+            Data tidak ditemukan. Silakan coba kata kunci atau kategori lain.
         </div>
-    </main>
 
-    <!-- Footer -->
-    <footer class="border-t border-slate-200 dark:border-slate-800 mt-12 py-6 text-center text-xs text-slate-500">
-        <p>© 2026 Dina PCB Palembang. Informasi grade bersifat referensi.</p>
-    </footer>
-
-    <!-- DATABASE & LOGIKA PENCARIAN (Edit bagian ini untuk menambah data) -->
-    <script>
-        // 1. MASUKKAN DATA GRADE ANDA DI SINI
-        const databaseGrade = [
-            { kategori: "HP Android", merek: "Samsung", tipe: "Galaxy A12 / A125F", grade: "Grade A", keterangan: "Mesin utuh, kaleng masih lengkap" },
-            { kategori: "HP Android", merek: "Xiaomi", tipe: "Redmi Note 8", grade: "Grade A+", keterangan: "IC power & eMMC masih utuh" },
-            { kategori: "HP Android", merek: "Oppo", tipe: "A3s / CPH1803", grade: "Grade B", keterangan: "Mesin potong / komponen sebagian hilang" },
-            { kategori: "IC Mesin", merek: "MediaTek", tipe: "MT6765V", grade: "IC Super", keterangan: "IC CPU kaki rapat" },
-            { kategori: "IC Mesin", merek: "Qualcomm", tipe: "PM8953", grade: "IC Power", keterangan: "IC Power standar Android" },
-            { kategori: "HP Jadul", merek: "Nokia", tipe: "3310 / Tipe Lama", grade: "Grade Tinggi", keterangan: "Kandungan emas pada papan lebih tebal" }
-        ];
-
-        // 2. FUNGSI MENAMPILKAN DATA
-        function renderData(data) {
-            const container = document.getElementById('resultsContainer');
-            const noResults = document.getElementById('noResults');
-            container.innerHTML = '';
-
-            if (data.length === 0) {
-                noResults.classList.remove('hidden');
-                return;
-            } else {
-                noResults.classList.add('hidden');
-            }
-
-            data.forEach(item => {
-                const card = `
-                    <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex justify-between items-start">
-                        <div>
-                            <span class="text-xs font-semibold px-2 py-1 rounded bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
-                                ${item.kategori}
-                            </span>
-                            <h3 class="font-bold text-lg mt-2">${item.merek} - ${item.tipe}</h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${item.keterangan}</p>
-                        </div>
-                        <div class="text-right">
-                            <span class="inline-block font-extrabold text-sm px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">
-                                ${item.grade}
-                            </span>
-                        </div>
-                    </div>
-                `;
-                container.innerHTML += card;
-            });
-        }
-
-        // 3. FUNGSI PENCARIAN & FILTER
-        function filterData() {
-            const keyword = document.getElementById('searchInput').value.toLowerCase();
-            const category = document.getElementById('categoryFilter').value;
-
-            const filtered = databaseGrade.filter(item => {
-                const matchKeyword = item.merek.toLowerCase().includes(keyword) || 
-                                     item.tipe.toLowerCase().includes(keyword) || 
-                                     item.grade.toLowerCase().includes(keyword) ||
-                                     item.keterangan.toLowerCase().includes(keyword);
-                const matchCategory = (category === "Semua") || (item.kategori === category);
-                return matchKeyword && matchCategory;
-            });
-
-            renderData(filtered);
-        }
-
-        // 4. FUNGSI DARK MODE
-        function toggleDarkMode() {
-            document.documentElement.classList.toggle('dark');
-        }
-
-        // Tampilkan semua data saat halaman pertama dibuka
-        renderData(databaseGrade);
-    </script>
-</body>
-</html>
+        <div class="features">
+            <div class="feature-box">
+                <h4>✓ Grade Akurat</h4>
+                <p>Klasifikasi standar sortir mesin HP dan komponen IC.</p>
+            </div>
+            <div class="feature-box">
+                <h4>✓ Transparan</h4>
+                <p>Keterangan kondisi mesin dan kelengkapan kaleng jelas.</p>
+            </div>
+            <div class="feature-box">
