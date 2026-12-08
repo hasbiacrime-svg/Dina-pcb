@@ -43,7 +43,10 @@
         header { background: var(--primary-grad); color: #fff; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 10px rgba(190, 24, 93, 0.25); }
         .nav-container { max-width: 720px; margin: 0 auto; padding: 0 16px; height: 58px; display: flex; align-items: center; justify-content: space-between; }
         .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; letter-spacing: 0.3px; }
-        .logo-box { width: 32px; height: 32px; background: #fff; color: #db2777; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px; }
+                .logo-box { width: 38px; height: 38px; border-radius: 10px; overflow: hidden; background: #ffffff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .logo-box img { width: 100%; height: 100%; object-fit: cover; }
+        .wa-float { position: fixed; bottom: 78px; right: 16px; background: #25d366; color: #ffffff; padding: 10px 16px; border-radius: 999px; font-weight: 800; font-size: 13px; text-decoration: none; display: flex; align-items: center; gap: 7px; box-shadow: 0 4px 14px rgba(37, 211, 102, 0.45); z-index: 70; }
+
         .theme-btn { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.35); padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
         main { max-width: 720px; margin: 0 auto; padding: 18px 16px; }
@@ -86,7 +89,8 @@
     <header>
         <div class="nav-container">
             <div class="brand">
-                <div class="logo-box">DP</div>
+                <div class="logo-box"><img src="OIG2.jpeg" alt="Logo"></div>
+
                 <span>DINA PCB PALEMBANG</span>
             </div>
             <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙 Gelap</button>
@@ -489,5 +493,9 @@
 
         filterData();
     </script>
+            <a id="waLink" href="#" target="_blank" class="wa-float">💬 Chat WhatsApp</a>
+    <script>document.getElementById("waLink").href = "https://" + "wa.me/628973142503?text=Halo%20Dina%20PCB%20Palembang";</script>
+
+
 </body>
 </html>
