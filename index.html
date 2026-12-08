@@ -6,33 +6,35 @@
     <title>Dina PCB Palembang - Cek Grade IC & HP Rongsok</title>
     <style>
         :root {
-            --bg-body: #f8fafc;
+            --bg-body: #fff5f7;
             --bg-card: #ffffff;
-            --bg-input: #f1f5f9;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --border-color: #e2e8f0;
-            --primary: #2563eb;
-            --badge-cat-bg: #dbeafe;
-            --badge-cat-text: #1e40af;
+            --bg-input: #fce7f3;
+            --text-main: #1f1218;
+            --text-muted: #705260;
+            --border-color: #fbcfe8;
+            --primary: #db2777;
+            --primary-grad: linear-gradient(135deg, #ec4899, #be185d);
+            --badge-cat-bg: #fce7f3;
+            --badge-cat-text: #be185d;
             --badge-grade-bg: #d1fae5;
             --badge-grade-text: #065f46;
-            --shadow: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow: 0 2px 6px rgba(219, 39, 119, 0.08);
         }
 
         body.dark {
-            --bg-body: #020617;
-            --bg-card: #0f172a;
-            --bg-input: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-color: #1e293b;
-            --primary: #3b82f6;
-            --badge-cat-bg: #1e3a8a;
-            --badge-cat-text: #93c5fd;
+            --bg-body: #14080e;
+            --bg-card: #1f0e17;
+            --bg-input: #2e1522;
+            --text-main: #fdf2f8;
+            --text-muted: #d1a3b8;
+            --border-color: #421c30;
+            --primary: #f472b6;
+            --primary-grad: linear-gradient(135deg, #f472b6, #db2777);
+            --badge-cat-bg: #421c30;
+            --badge-cat-text: #f9a8d4;
             --badge-grade-bg: #064e3b;
             --badge-grade-text: #6ee7b7;
-            --shadow: 0 1px 3px rgba(0,0,0,0.4);
+            --shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
         }
 
         * {
@@ -77,14 +79,15 @@
         .logo-box {
             width: 36px;
             height: 36px;
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            background: var(--primary-grad);
             color: #ffffff;
-            border-radius: 8px;
+            border-radius: 9px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 800;
             font-size: 16px;
+            box-shadow: 0 2px 5px rgba(219, 39, 119, 0.3);
         }
 
         .brand-name {
@@ -124,6 +127,7 @@
             padding: 4px 12px;
             border-radius: 999px;
             margin-bottom: 10px;
+            border: 1px solid var(--border-color);
         }
 
         .hero h1 {
@@ -170,9 +174,9 @@
         }
 
         .tab-btn.active {
-            background-color: var(--primary);
+            background: var(--primary-grad);
             color: #ffffff;
-            border-color: var(--primary);
+            border-color: transparent;
         }
 
         .search-input {
@@ -180,7 +184,7 @@
             padding: 13px 16px;
             border-radius: 10px;
             border: 1px solid var(--border-color);
-            background-color: var(--bg-input);
+            background-color: var(--bg-body);
             color: var(--text-main);
             font-size: 15px;
             outline: none;
@@ -188,7 +192,7 @@
 
         .search-input:focus {
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+            box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.18);
         }
 
         .stats-bar {
@@ -271,6 +275,7 @@
             font-size: 14px;
             font-weight: 700;
             margin-bottom: 4px;
+            color: var(--primary);
         }
 
         .feature-box p {
@@ -338,6 +343,7 @@
         <div class="features">
             <div class="feature-box">
                 <h4>✓ Grade Akurat</h4>
+                
                 <p>Klasifikasi standar sortir mesin HP dan komponen IC.</p>
             </div>
             <div class="feature-box">
@@ -345,3 +351,87 @@
                 <p>Keterangan kondisi mesin dan kelengkapan kaleng jelas.</p>
             </div>
             <div class="feature-box">
+                <h4>✓ Pencarian Cepat</h4>
+                <p>Cek tipe HP atau kode IC langsung saat transaksi.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p><strong>Dina PCB Palembang</strong> — Pusat Informasi & Sortir Grade PCB Scrap</p>
+        <p style="margin-top: 4px;">© 2026 Dina PCB Palembang. Hak cipta dilindungi.</p>
+    </footer>
+
+    <script>
+        const databaseGrade = [
+            { kategori: "Grade HP Android", merek: "Samsung", tipe: "Galaxy A12 / A125F", grade: "Grade A", keterangan: "Mesin utuh, kaleng penutup IC masih lengkap" },
+            { kategori: "Grade HP Android", merek: "Xiaomi", tipe: "Redmi Note 8", grade: "Grade A+", keterangan: "CPU, eMMC & IC power masih utuh" },
+            { kategori: "Grade HP Android", merek: "Oppo", tipe: "A3s / CPH1803", grade: "Grade B", keterangan: "Mesin potongan / sebagian komponen hilang" },
+            { kategori: "Grade IC Mesin", merek: "MediaTek", tipe: "MT6765V", grade: "IC Super", keterangan: "IC CPU kaki rapat kandungan tinggi" },
+            { kategori: "Grade IC Mesin", merek: "Qualcomm", tipe: "PM8953", grade: "IC Power", keterangan: "IC Power standar mesin Android" },
+            { kategori: "HP Jadul", merek: "Nokia", tipe: "3310 / Tipe Lama", grade: "Grade Tinggi", keterangan: "Kandungan emas pada papan PCB lebih tebal" }
+        ];
+
+        let currentCategory = "Semua";
+
+        function renderCards(list) {
+            const grid = document.getElementById("resultsGrid");
+            const empty = document.getElementById("emptyState");
+            const count = document.getElementById("resultCount");
+
+            grid.innerHTML = "";
+            count.textContent = "Menampilkan " + list.length + " data";
+
+            if (list.length === 0) {
+                empty.style.display = "block";
+                return;
+            }
+            empty.style.display = "none";
+
+            list.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "card";
+                card.innerHTML = `
+                    <div>
+                        <div class="card-top">
+                            <span class="cat-badge">${item.kategori}</span>
+                            <span class="grade-badge">${item.grade}</span>
+                        </div>
+                        <div class="card-title">${item.merek} - ${item.tipe}</div>
+                    </div>
+                    <div class="card-desc">${item.keterangan}</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function selectCategory(cat, btnElement) {
+            currentCategory = cat;
+            document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+            btnElement.classList.add("active");
+            filterData();
+        }
+
+        function filterData() {
+            const keyword = document.getElementById("searchInput").value.toLowerCase();
+            const filtered = databaseGrade.filter(item => {
+                const matchCat = (currentCategory === "Semua") || (item.kategori === currentCategory);
+                const matchKey = item.merek.toLowerCase().includes(keyword) ||
+                                 item.tipe.toLowerCase().includes(keyword) ||
+                                 item.grade.toLowerCase().includes(keyword) ||
+                                 item.keterangan.toLowerCase().includes(keyword);
+                return matchCat && matchKey;
+            });
+            renderCards(filtered);
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle("dark");
+            const btn = document.getElementById("themeBtn");
+            btn.textContent = document.body.classList.contains("dark") ? "☀️ Terang" : "🌙 Gelap";
+        }
+
+        renderCards(databaseGrade);
+    </script>
+</body>
+</html>
