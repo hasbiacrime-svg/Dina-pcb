@@ -382,3 +382,123 @@
             "A+": ["16EMCP08-EL3BT527", "KMFN60012M", "KMF720012M", "KMQ7X000SA", "KMQ7X000SM", "KMQ72000SM", "KMQN10013M", "KMK3U000VM", "KMQ31000SM", "KMQ82000SM", "KMQ310013B", "KMRNW0001M", "KMR7X0001M", "KMI8U000MA", "KM18X000MM", "KMI2U000MA", "H9TQ64A8GTMCUR", "H9TQ64A8GTACUR", "H9TQ64ABJTMCUR", "H9TQ65A8GTMCUR", "SD9DS28K-8G", "SDADB48K-16G", "SDADL2AP-16G", "KMQ310006A", "KMQ310006M", "KMQN1000SM", "TDYOGH121661RA", "HTP64*", "H9TP65*", "KMK7X000VM"],
             "PILIHAN A": ["KMQN10006M", "KMQN10006B"]
         };
+        const dataIC = [];
+        for (const [grade, codes] of Object.entries(rawIC)) {
+            codes.forEach(code => {
+                let brand = "IC eMMC";
+                if (code.startsWith("KM") || code.startsWith("KL")) brand = "SAMSUNG";
+                else if (code.startsWith("H9") || code.startsWith("H2") || code.startsWith("HQ") || code.startsWith("HP")) brand = "SK HYNIX";
+                else if (code.startsWith("JZ") || code.startsWith("JY")) brand = "MICRON";
+                else if (code.startsWith("SD")) brand = "SANDISK";
+                else if (code.startsWith("THG")) brand = "TOSHIBA";
+                else if (code.startsWith("16E") || code.startsWith("16M")) brand = "KINGSTON";
+                dataIC.push({ merek: brand, tipe: code, varian: "Kode IC eMMC / eMCP", grade: grade });
+            });
+        }
+
+        let activeTab = "Android";
+
+        function getPhoneImageUrl(merek, tipe) {
+            let cleanName = tipe.toLowerCase()
+                .replace(/\(.*?\)/g, "")
+                .split("/")[0]
+                .trim();
+
+            const brandLower = merek.toLowerCase();
+            if (!cleanName.startsWith(brandLower) && brandLower !== "xiaomi") {
+                cleanName = brandLower + " " + cleanName;
+            } else if (brandLower === "xiaomi" && !cleanName.startsWith("xiaomi") && !cleanName.startsWith("redmi") && !cleanName.startsWith("poco")) {
+                cleanName = "xiaomi " + cleanName;
+            }
+
+            if (cleanName.startsWith("redmi ") || cleanName.startsWith("poco ")) {
+                cleanName = "xiaomi " + cleanName;
+            }
+            if (cleanName.includes("asus max")) {
+                cleanName = cleanName.replace("asus ", "asus zenfone ");
+            }
+
+            const slug = cleanName.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+            return `https://gsmarena.com{slug}.jpg`;
+        }
+
+        function switchTab(tab) {
+            activeTab = tab;
+            document.getElementById("navAndroid").classList.toggle("active", tab === "Android");
+            document.getElementById("navIC").classList.toggle("active", tab === "Grade IC");
+            document.getElementById("pageIcon").textContent = tab === "Android" ? "📱" : "🔲";
+            document.getElementById("pageHeading").textContent = tab === "Android" ? "Grade HP Android" : "Grade IC Mesin";
+            document.getElementById("searchInput").placeholder = tab === "Android" 
+                ? "Contoh: Oppo A3s, Redmi 4X, Samsung A12..." 
+                : "Contoh: KMRV10014M, JZ103, H9TQ...";
+            document.getElementById("searchInput").value = "";
+            filterData();
+        }
+
+        function filterData() {
+            const keyword = document.getElementById("searchInput").value.toLowerCase();
+            const source = activeTab === "Android" ? dataAndroid : dataIC;
+
+            const filtered = source.filter(item =>
+                item.merek.toLowerCase().includes(keyword) ||
+                item.tipe.toLowerCase().includes(keyword) ||
+                item.varian.toLowerCase().includes(keyword) ||
+                item.grade.toLowerCase().includes(keyword)
+            );
+
+            renderList(filtered);
+        }
+
+        function renderList(list) {
+            const container = document.getElementById("resultsList");
+            const empty = document.getElementById("emptyState");
+            const count = document.getElementById("resultCount");
+
+            container.innerHTML = "";
+            count.textContent = "Menampilkan " + list.length + " data";
+
+            if (list.length === 0) {
+                empty.style.display = "block";
+                return;
+            }
+            empty.style.display = "none";
+
+            list.forEach(item => {
+                let thumbHtml = "";
+                if (activeTab === "Android") {
+                    const imgUrl = getPhoneImageUrl(item.merek, item.tipe);
+                    thumbHtml = `
+                        <div class="phone-thumb">
+                            <img src="${imgUrl}" alt="${item.tipe}" loading="lazy" 
+                                 onerror="this.onerror=null; this.parentElement.innerHTML='📱'; this.parentElement.style.fontSize='26px';">
+                        </div>`;
+                } else {
+                    thumbHtml = `<div class="ic-thumb">IC</div>`;
+                }
+
+                const card = document.createElement("div");
+                card.className = "item-card";
+                card.innerHTML = `
+                    ${thumbHtml}
+                    <div class="item-info">
+                        <div class="item-header">
+                            <span class="brand-label">${item.merek}</span>
+                            <span class="grade-pill">${item.grade}</span>
+                        </div>
+                        <div class="model-name">${item.tipe}</div>
+                        <span class="variant-tag">${item.varian}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle("dark");
+            document.getElementById("themeBtn").textContent = document.body.classList.contains("dark") ? "☀️ Terang" : "🌙 Gelap";
+        }
+
+        filterData();
+    </script>
+</body>
+</html>
